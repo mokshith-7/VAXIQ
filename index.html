@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VaxIQ — Vaccine Intelligence System</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f0f2f8;
+    --surface: #ffffff;
+    --surface2: #e6e9f4;
+    --accent: #2d1b8e;
+    --accent2: #7c5cfc;
+    --text: #0e0d1f;
+    --text2: #36335a;
+    --text3: #7570a0;
+    --border: rgba(45, 27, 142, 0.15);
+    --danger: #c0392b;
+    --warn: #d68910;
+    --info: #1a5ea6;
+    --radius: 16px;
+    --shadow: 0 4px 24px rgba(45,27,142,0.12);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ---- HEADER ---- */
+  header {
+    background: var(--accent);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--accent2); }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent2);
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    background: linear-gradient(135deg, #0d0730 0%, #2d1b8e 60%, #1a0f5e 100%);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 30%, rgba(124,92,252,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(124,92,252,0.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    border: 1px solid rgba(124,92,252,0.4);
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .hero h1 em { color: var(--accent2); font-style: normal; }
+  .hero p {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 560px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+
+  /* ---- SEARCH ---- */
+  .search-wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .search-wrap input {
+    width: 100%;
+    padding: 1rem 7rem 1rem 1.4rem;
+    font-size: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    border-radius: 50px;
+    border: 2px solid rgba(124,92,252,0.4);
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    backdrop-filter: blur(8px);
+  }
+  .search-wrap input::placeholder { color: rgba(255,255,255,0.45); }
+  .search-wrap input:focus { border-color: var(--accent2); background: rgba(255,255,255,0.12); }
+  .search-btn {
+    position: absolute;
+    right: 6px; top: 6px;
+    padding: 0.6rem 1.3rem;
+    background: var(--accent2);
+    color: #0d0730;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .search-btn:hover { transform: scale(1.03); opacity: 0.9; }
+  .search-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  /* chips */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 1.2rem;
+  }
+  .chip {
+    font-size: 12px;
+    padding: 5px 13px;
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.75);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .chip:hover { background: rgba(124,92,252,0.2); color: var(--accent2); border-color: var(--accent2); }
+
+  /* ---- MAIN CONTENT ---- */
+  main { max-width: 1000px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+  /* ---- LOADING ---- */
+  .loader {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 3rem;
+    color: var(--text2);
+    font-size: 0.95rem;
+  }
+  .loader.show { display: flex; }
+  .dots span {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: bounce 1.2s infinite ease-in-out;
+  }
+  .dots span:nth-child(2) { animation-delay: 0.2s; }
+  .dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bounce { 0%,80%,100%{transform:scale(0.6);opacity:0.4} 40%{transform:scale(1);opacity:1} }
+
+  /* ---- RESULT CARD ---- */
+  #result-area { animation: fadeUp 0.4s ease; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+  .result-header {
+    background: var(--accent);
+    border-radius: var(--radius) var(--radius) 0 0;
+    padding: 1.8rem 2rem 1.4rem;
+    color: #fff;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .dna-icon {
+    width: 52px; height: 52px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .result-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .result-header p { font-size: 0.88rem; color: rgba(255,255,255,0.65); margin-top: 4px; }
+
+  .tabs {
+    display: flex;
+    background: var(--surface2);
+    border-bottom: 2px solid var(--border);
+  }
+  .tab {
+    padding: 0.85rem 1.4rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text3);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab:hover:not(.active) { color: var(--text); }
+
+  .tab-content {
+    background: var(--surface);
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    min-height: 220px;
+  }
+
+  .section-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+  .info-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+  }
+  .info-card .label { font-size: 11px; color: var(--text3); font-weight: 500; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; }
+  .info-card .value { font-size: 0.97rem; font-weight: 600; color: var(--text); }
+
+  .prose { font-size: 0.97rem; color: var(--text2); line-height: 1.75; }
+  .prose p { margin-bottom: 1rem; }
+  .prose ul { padding-left: 1.4rem; margin-bottom: 1rem; }
+  .prose li { margin-bottom: 0.4rem; }
+  .prose strong { color: var(--text); font-weight: 600; }
+
+  /* schedule table */
+  .schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.91rem;
+    margin-top: 0.5rem;
+  }
+  .schedule-table th {
+    background: var(--accent);
+    color: #fff;
+    text-align: left;
+    padding: 10px 14px;
+    font-weight: 500;
+    font-size: 0.82rem;
+    letter-spacing: 0.3px;
+  }
+  .schedule-table th:first-child { border-radius: 10px 0 0 0; }
+  .schedule-table th:last-child { border-radius: 0 10px 0 0; }
+  .schedule-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text2); }
+  .schedule-table tr:last-child td { border-bottom: none; }
+  .schedule-table tr:nth-child(even) td { background: rgba(45,27,142,0.03); }
+  .dose-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(45,27,142,0.1);
+    color: var(--accent);
+  }
+
+  /* side effects */
+  .se-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .se-card {
+    border-radius: 12px;
+    padding: 1rem;
+    border-left: 4px solid;
+  }
+  .se-card.common { background: #f0eeff; border-color: var(--accent2); }
+  .se-card.moderate { background: #fffbf0; border-color: var(--warn); }
+  .se-card.severe { background: #fff5f5; border-color: var(--danger); }
+  .se-card .se-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .se-card.common .se-title { color: var(--accent); }
+  .se-card.moderate .se-title { color: var(--warn); }
+  .se-card.severe .se-title { color: var(--danger); }
+  .se-card ul { padding-left: 1rem; font-size: 0.88rem; color: var(--text2); }
+  .se-card li { margin-bottom: 3px; }
+
+  /* alert */
+  .alert {
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    font-size: 0.88rem;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-top: 1rem;
+  }
+  .alert.info { background: #eaf3fc; color: #1a5ea6; border: 1px solid #b5d4f4; }
+  .alert.warn { background: #fef9ee; color: #8a5a00; border: 1px solid #fcd77c; }
+
+  /* ---- QUICK INFO CARDS ---- */
+  .quick-section { margin-top: 2.5rem; }
+  .quick-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+  }
+  .quick-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.3rem 1.2rem;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .quick-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--accent2); }
+  .quick-card .qc-icon { font-size: 28px; }
+  .quick-card .qc-name { font-weight: 600; font-size: 0.95rem; color: var(--text); }
+  .quick-card .qc-sub { font-size: 12px; color: var(--text3); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    color: var(--text3);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ---- EMPTY STATE ---- */
+  .empty {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text3);
+  }
+  .empty .big { font-size: 3rem; margin-bottom: 1rem; }
+  .empty p { font-size: 0.95rem; line-height: 1.7; }
+
+  @media (max-width: 600px) {
+    .result-header { flex-direction: column; }
+    .tabs { overflow-x: auto; }
+    .tab-content { padding: 1.2rem; }
+    header { padding: 0 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Vax<span>IQ</span></div>
+  <span class="badge">SRM IST Trichy</span>
+</header>
+
+<section class="hero">
+  <div class="hero-tag">&#x1F489; Vaccine Intelligence System</div>
+  <h1>Vaccine <em>Intelligence</em><br>System</h1>
+  <p>Enter any disease name to instantly get vaccine information, immunization schedules, dosage guidelines, and side-effect profiles.</p>
+
+  <div class="search-wrap">
+    <input type="text" id="query" placeholder="e.g. Influenza, Hepatitis B, COVID-19, Polio..." />
+    <button class="search-btn" id="searchBtn" onclick="doSearch()">&#x2192; Search</button>
+  </div>
+
+  <div class="chips">
+    <span class="chip" onclick="fillSearch('Influenza')">Influenza</span>
+    <span class="chip" onclick="fillSearch('COVID-19')">COVID-19</span>
+    <span class="chip" onclick="fillSearch('Hepatitis B')">Hepatitis B</span>
+    <span class="chip" onclick="fillSearch('Measles')">Measles</span>
+    <span class="chip" onclick="fillSearch('Polio')">Polio</span>
+    <span class="chip" onclick="fillSearch('Typhoid')">Typhoid</span>
+    <span class="chip" onclick="fillSearch('Rabies')">Rabies</span>
+    <span class="chip" onclick="fillSearch('HPV')">HPV</span>
+  </div>
+</section>
+
+<main>
+  <div class="loader" id="loader">
+    <div class="dots"><span></span><span></span><span></span></div>
+    <span>Retrieving vaccine data...</span>
+  </div>
+
+  <div id="result-area"></div>
+
+  <div class="quick-section" id="quick-section">
+    <h3>Common Vaccines — Quick Reference</h3>
+    <div class="quick-grid">
+      <div class="quick-card" onclick="fillSearch('Influenza')">
+        <div class="qc-icon">🤧</div>
+        <div class="qc-name">Influenza</div>
+        <div class="qc-sub">Annual seasonal flu vaccine</div>
+      </div>
+      <div class="quick-card" onclick="fillSearch('COVID-19')">
+        <div class="qc-icon">🦠</div>
+        <div class="qc-name">COVID-19</div>
+        <div class="qc-sub">mRNA & vector-based vaccines</div>
+      </div>
+      <div class="quick-card" onclick="fillSearch('Hepatitis B')">
+        <div class="qc-icon">🧫</div>
+        <div class="qc-name">Hepatitis B</div>
+        <div class="qc-sub">3-dose primary series</div>
+      </div>
+      <div class="quick-card" onclick="fillSearch('Measles')">
+        <div class="qc-icon">🔴</div>
+        <div class="qc-name">Measles (MMR)</div>
+        <div class="qc-sub">Measles, Mumps, Rubella</div>
+      </div>
+      <div class="quick-card" onclick="fillSearch('Polio')">
+        <div class="qc-icon">🦵</div>
+        <div class="qc-name">Polio</div>
+        <div class="qc-sub">IPV/OPV childhood vaccine</div>
+      </div>
+      <div class="quick-card" onclick="fillSearch('Typhoid')">
+        <div class="qc-icon">🌡️</div>
+        <div class="qc-name">Typhoid</div>
+        <div class="qc-sub">Travel & endemic area vaccine</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div style="margin-bottom:6px;">VaxIQ &mdash; Vaccine Intelligence System &nbsp;|&nbsp; SRM IST Trichy</div>
+  <div style="margin-bottom:6px; font-size:11px;">For educational purposes only. Always consult a licensed healthcare professional.</div>
+  <div style="margin-top:12px; font-size:14px; font-weight:600; color:var(--accent); letter-spacing:0.4px;">
+    🎓 Made by Students of SRM Institute of Science and Technology, Tiruchirappalli
+  </div>
+</footer>
+
+<script>
+// =====================================================
+//  100% OFFLINE VACCINE DATABASE — no internet needed
+// =====================================================
+const VACCINE_DB = [
+  {
+    keywords: ["influenza","flu","seasonal flu","swine flu","h1n1","h3n2"],
+    disease: "Influenza (Flu)",
+    found: true,
+    overview: "Influenza is a highly contagious respiratory illness caused by influenza A or B viruses. It spreads through respiratory droplets and can lead to severe complications like pneumonia, especially in the elderly and immunocompromised. Annual vaccination is the most effective prevention strategy.",
+    vaccines: [
+      { name: "Fluzone Quadrivalent", type: "Inactivated (IIV4)", manufacturer: "Sanofi Pasteur", efficacy: "40–60%" },
+      { name: "FluBlok Quadrivalent", type: "Recombinant (RIV4)", manufacturer: "Sanofi Pasteur", efficacy: "~45–75%" },
+      { name: "FluMist Quadrivalent", type: "Live Attenuated (LAIV4)", manufacturer: "AstraZeneca", efficacy: "~50–60%" }
+    ],
+    schedule: [
+      { dose: "Annual Dose", age: "6 months and older", interval: "Every year (Sept–Nov preferred)", route: "Intramuscular / Intranasal", notes: "Children under 9 receiving flu vaccine for the first time need 2 doses, 4 weeks apart" }
+    ],
+    booster: "Required every year as influenza strains mutate. WHO recommends updated formulations released annually before flu season.",
+    contraindications: ["Severe allergy to any vaccine component", "History of severe allergic reaction to flu vaccine", "LAIV not for immunocompromised or pregnant women", "Infants under 6 months"],
+    side_effects: {
+      common: ["Soreness at injection site", "Low-grade fever", "Headache", "Muscle aches", "Fatigue for 1–2 days"],
+      moderate: ["Nasal congestion (LAIV only)", "Mild wheezing", "Vomiting in young children"],
+      severe: ["Anaphylaxis (very rare, ~1.3 per million doses)", "Guillain-Barré Syndrome (extremely rare)"]
+    },
+    storage: "2–8°C refrigeration. Do not freeze. LAIV stored at 2–8°C and used before expiry.",
+    special_populations: "Pregnant women should receive inactivated vaccine — protects both mother and newborn. High-dose formulation recommended for adults 65+. Egg-free recombinant vaccine (FluBlok) for people with egg allergy.",
+    fun_fact: "The 1918 Spanish Flu pandemic infected ~500 million people globally and killed an estimated 50–100 million, directly spurring development of the first influenza vaccines in the 1940s."
+  },
+  {
+    keywords: ["covid","covid-19","coronavirus","sars-cov-2","corona","covid19"],
+    disease: "COVID-19 (SARS-CoV-2)",
+    found: true,
+    overview: "COVID-19 is caused by the SARS-CoV-2 coronavirus and caused a global pandemic from 2020 onwards. It primarily affects the respiratory tract and can cause severe illness, long-term complications (Long COVID), and death. Multiple highly effective vaccines were developed in record time using mRNA and vector-based technologies.",
+    vaccines: [
+      { name: "Comirnaty (Pfizer-BioNTech)", type: "mRNA", manufacturer: "Pfizer / BioNTech", efficacy: "~90–95% against original strain" },
+      { name: "Spikevax (Moderna)", type: "mRNA-1273", manufacturer: "Moderna", efficacy: "~94%" },
+      { name: "Covishield / Vaxzevria", type: "Viral Vector (ChAdOx1)", manufacturer: "AstraZeneca / SII", efficacy: "~70–90%" },
+      { name: "Covaxin", type: "Whole Inactivated Virus", manufacturer: "Bharat Biotech", efficacy: "~78%" }
+    ],
+    schedule: [
+      { dose: "Dose 1 (Primary)", age: "6 months and older", interval: "—", route: "Intramuscular (deltoid)", notes: "Start of primary series" },
+      { dose: "Dose 2 (Primary)", age: "6 months and older", interval: "3–8 weeks after Dose 1", route: "Intramuscular (deltoid)", notes: "Covaxin: 4 weeks; Pfizer: 3 weeks; Moderna: 4 weeks" },
+      { dose: "Booster (Dose 3)", age: "12 years and older", interval: "At least 3–6 months after Dose 2", route: "Intramuscular", notes: "Updated bivalent boosters recommended for new variants" }
+    ],
+    booster: "Updated booster doses recommended annually or as per national health guidelines. Bivalent boosters covering original strain + Omicron subvariants are now preferred.",
+    contraindications: ["Known severe allergy (anaphylaxis) to any vaccine component", "Myocarditis history (caution with mRNA vaccines)", "Thrombosis with thrombocytopenia — avoid AstraZeneca"],
+    side_effects: {
+      common: ["Injection site pain and redness", "Fatigue", "Headache", "Chills", "Fever", "Muscle pain"],
+      moderate: ["Swollen lymph nodes", "Nausea", "Feeling unwell for 1–2 days — more common after Dose 2"],
+      severe: ["Anaphylaxis (rare, ~2–5 per million doses)", "Myocarditis/Pericarditis (rare, mainly young males after mRNA Dose 2)", "Thrombosis with Thrombocytopenia Syndrome — TTS (rare with AstraZeneca)"]
+    },
+    storage: "Pfizer/Moderna mRNA vaccines require ultra-cold storage (–70°C / –20°C). Covishield and Covaxin stored at 2–8°C standard refrigeration.",
+    special_populations: "Pregnant and breastfeeding women are recommended to receive mRNA vaccines. Immunocompromised individuals may need additional primary doses. Elderly adults (60+) should prioritize boosters.",
+    fun_fact: "The Pfizer-BioNTech COVID-19 vaccine was the first mRNA vaccine ever authorized for human use, and it was developed in under a year — a scientific milestone that normally takes 10–15 years."
+  },
+  {
+    keywords: ["hepatitis b","hep b","hepb","hepatitis-b","hbv","liver infection"],
+    disease: "Hepatitis B",
+    found: true,
+    overview: "Hepatitis B is a serious liver infection caused by the Hepatitis B virus (HBV), spread through blood, sexual contact, and from mother to child during birth. Chronic infection can lead to liver cirrhosis and liver cancer. The vaccine is highly effective and is part of routine childhood immunization worldwide.",
+    vaccines: [
+      { name: "Engerix-B", type: "Recombinant Subunit (HBsAg)", manufacturer: "GlaxoSmithKline", efficacy: "~95%" },
+      { name: "Recombivax HB", type: "Recombinant Subunit", manufacturer: "Merck", efficacy: "~95%" },
+      { name: "Twinrix", type: "Combined Hep A + Hep B", manufacturer: "GlaxoSmithKline", efficacy: "~95%" }
+    ],
+    schedule: [
+      { dose: "Dose 1 (Birth dose)", age: "Within 24 hours of birth", interval: "—", route: "Intramuscular", notes: "Critical for babies born to HBsAg-positive mothers — give HBIG simultaneously" },
+      { dose: "Dose 2", age: "6 weeks / 1–2 months", interval: "4 weeks after Dose 1", route: "Intramuscular", notes: "" },
+      { dose: "Dose 3", age: "6 months", interval: "At least 8 weeks after Dose 2", route: "Intramuscular", notes: "Final dose completes primary series" }
+    ],
+    booster: "Booster not routinely recommended after a complete 3-dose series for immunocompetent individuals. Healthcare workers and immunocompromised may need booster if anti-HBs titre falls below 10 mIU/mL.",
+    contraindications: ["Severe allergy to yeast (vaccine produced in yeast)", "Previous anaphylactic reaction to Hepatitis B vaccine"],
+    side_effects: {
+      common: ["Soreness at injection site", "Mild fatigue", "Headache", "Low-grade fever"],
+      moderate: ["Dizziness", "Nausea", "Swelling at injection site"],
+      severe: ["Anaphylaxis (very rare)", "Serious allergic reactions requiring immediate medical attention"]
+    },
+    storage: "2–8°C refrigeration. Do not freeze — freezing destroys the vaccine. Shake well before use.",
+    special_populations: "Newborns of HBV-positive mothers must receive both vaccine and Hepatitis B Immunoglobulin (HBIG) within 12 hours of birth. Recommended for all unvaccinated adults, especially healthcare workers, dialysis patients, and travellers to endemic regions.",
+    fun_fact: "Hepatitis B vaccine was the world's first cancer-preventing vaccine — by preventing chronic HBV infection, it directly reduces the risk of hepatocellular carcinoma (liver cancer), which kills ~700,000 people annually."
+  },
+  {
+    keywords: ["measles","mmr","measles mumps rubella","rubeola","morbilli"],
+    disease: "Measles (MMR Vaccine)",
+    found: true,
+    overview: "Measles is a highly contagious viral disease spread through airborne droplets, capable of infecting 90% of unvaccinated contacts. It can cause severe complications like encephalitis, pneumonia, and death. The MMR vaccine (Measles, Mumps, Rubella) has reduced measles deaths by over 99% in countries with high vaccination coverage.",
+    vaccines: [
+      { name: "M-M-R II", type: "Live Attenuated (trivalent)", manufacturer: "Merck", efficacy: "~97% after 2 doses" },
+      { name: "Priorix", type: "Live Attenuated (trivalent)", manufacturer: "GlaxoSmithKline", efficacy: "~97% after 2 doses" },
+      { name: "MMRV (ProQuad)", type: "Live Attenuated + Varicella", manufacturer: "Merck", efficacy: ">95% for all 4 components" }
+    ],
+    schedule: [
+      { dose: "Dose 1", age: "12–15 months", interval: "—", route: "Subcutaneous (SC)", notes: "Can be given at 6 months in high-risk settings / outbreaks — does not count as primary dose" },
+      { dose: "Dose 2", age: "4–6 years", interval: "At least 4 weeks after Dose 1", route: "Subcutaneous (SC)", notes: "Provides >97% protection; second dose catches primary vaccine failures" }
+    ],
+    booster: "No routine booster needed after 2 documented doses. Adults born before 1957 may be considered immune. Catch-up vaccination for unvaccinated individuals of any age.",
+    contraindications: ["Pregnancy (live vaccine — avoid conception for 4 weeks after)", "Severe immunodeficiency (HIV with CD4 <200, chemotherapy)", "Severe allergy to gelatin or neomycin", "Recent blood/plasma transfusion (defer 3–11 months)"],
+    side_effects: {
+      common: ["Injection site pain", "Fever (5–12 days post-vaccination)", "Mild rash (7–12 days post-vaccination)", "Temporary joint pain (rubella component)"],
+      moderate: ["Febrile seizures (rare, linked to fever)", "Temporary low platelet count (ITP)", "Swollen parotid glands"],
+      severe: ["Severe allergic reaction / anaphylaxis (very rare)", "Encephalitis (extremely rare, ~1 per 3 million doses — far lower than measles itself)"]
+    },
+    storage: "Store at 2–8°C or freeze. Protect from light. Reconstituted vaccine must be used within 8 hours. Extremely light-sensitive.",
+    special_populations: "Contraindicated in pregnancy. Immunocompromised children with HIV may receive MMR if CD4 count is adequate. Women should avoid pregnancy for at least 4 weeks after vaccination.",
+    fun_fact: "Before the measles vaccine was introduced in 1963, measles infected nearly every child in the world — approximately 2–3 million people died from it annually. The vaccine has prevented an estimated 21 million deaths between 2000–2017 alone."
+  },
+  {
+    keywords: ["polio","poliomyelitis","ipv","opv","infantile paralysis","poliovirus"],
+    disease: "Poliomyelitis (Polio)",
+    found: true,
+    overview: "Polio is a crippling and potentially fatal infectious disease caused by poliovirus. It invades the nervous system and can cause total paralysis in hours. The disease primarily affects children under 5 years old. Thanks to global vaccination campaigns, wild poliovirus cases have been reduced by over 99.9% — from ~350,000 in 1988 to single digits today.",
+    vaccines: [
+      { name: "IPV (Salk vaccine)", type: "Inactivated Poliovirus Vaccine", manufacturer: "Sanofi Pasteur", efficacy: "~99% after full series" },
+      { name: "OPV (Sabin vaccine)", type: "Oral Live Attenuated", manufacturer: "Various (WHO prequalified)", efficacy: "~95% after 3 doses" },
+      { name: "bOPV (bivalent OPV)", type: "Oral Live Attenuated (types 1 & 3)", manufacturer: "Various", efficacy: ">95%" }
+    ],
+    schedule: [
+      { dose: "Dose 1 (Birth / 6 weeks)", age: "Birth or 6 weeks", interval: "—", route: "Oral (OPV) / Intramuscular (IPV)", notes: "Birth dose: OPV in many developing countries" },
+      { dose: "Dose 2", age: "10 weeks", interval: "4 weeks after Dose 1", route: "Oral / Intramuscular", notes: "" },
+      { dose: "Dose 3", age: "14 weeks", interval: "4 weeks after Dose 2", route: "Oral / Intramuscular", notes: "" },
+      { dose: "Booster", age: "15–18 months", interval: "6–12 months after Dose 3", route: "Oral / Intramuscular", notes: "Additional IPV booster for high-risk countries" }
+    ],
+    booster: "IPV booster at 4–6 years in high-income countries. Pulse Immunization (National Immunization Days) used in endemic and post-endemic countries to maintain herd immunity.",
+    contraindications: ["OPV contraindicated in immunocompromised individuals and their household contacts", "IPV: severe allergy to streptomycin, neomycin, or polymyxin B", "OPV: very rarely causes Vaccine-Associated Paralytic Polio (VAPP) ~1 per 2.7 million doses"],
+    side_effects: {
+      common: ["IPV: mild soreness/redness at injection site", "Low-grade fever", "Irritability in infants"],
+      moderate: ["Fussiness", "Decreased appetite"],
+      severe: ["OPV: Vaccine-Associated Paralytic Polio — VAPP (extremely rare, 1 per 2.7 million)", "Severe allergic reaction (very rare with IPV)"]
+    },
+    storage: "IPV: 2–8°C, do not freeze. OPV: stored frozen at –20°C; once thawed, use within 2 weeks at 2–8°C. OPV is extremely heat-sensitive.",
+    special_populations: "OPV is contraindicated in immunocompromised individuals (e.g., HIV-positive children) — use IPV instead. Pregnant women should avoid OPV unless at immediate high risk. Travellers to endemic regions should ensure they are fully vaccinated.",
+    fun_fact: "Jonas Salk announced his polio vaccine in 1955, and within 2 years over 200 million children were vaccinated in the USA. When asked who owned the patent, Salk famously replied: 'The people. Could you patent the sun?'"
+  },
+  {
+    keywords: ["typhoid","typhoid fever","salmonella typhi","enteric fever","typhoid mary"],
+    disease: "Typhoid Fever",
+    found: true,
+    overview: "Typhoid fever is a systemic bacterial infection caused by Salmonella Typhi, spread through contaminated food and water. It causes sustained high fever, abdominal pain, and can be fatal without treatment. An estimated 11–20 million cases occur annually worldwide, primarily in South Asia and Sub-Saharan Africa.",
+    vaccines: [
+      { name: "Typbar-TCV (Typhoid Conjugate Vaccine)", type: "Polysaccharide Conjugate", manufacturer: "Bharat Biotech", efficacy: "~80–85%" },
+      { name: "Typhim Vi", type: "Vi Polysaccharide", manufacturer: "Sanofi Pasteur", efficacy: "~60–80%" },
+      { name: "Vivotif (Ty21a)", type: "Live Attenuated Oral", manufacturer: "Emergent BioSolutions", efficacy: "~51–76%" }
+    ],
+    schedule: [
+      { dose: "TCV: Single Dose", age: "6 months and older", interval: "—", route: "Intramuscular", notes: "Preferred in endemic areas; provides longer protection" },
+      { dose: "Vi-PS: Single Dose", age: "2 years and older", interval: "Revaccinate every 2–3 years", route: "Intramuscular or Subcutaneous", notes: "For travellers and outbreak control" },
+      { dose: "Oral Ty21a: 4 doses", age: "6 years and older", interval: "Alternate days (Days 1, 3, 5, 7)", route: "Oral capsule (on empty stomach)", notes: "Complete all 4 doses; avoid antibiotics during course" }
+    ],
+    booster: "TCV: Booster schedule still under study; likely needed after 3–5 years. Vi-PS: Revaccinate every 3 years for ongoing risk. Ty21a: Repeat 4-dose course every 5 years for travellers.",
+    contraindications: ["Oral vaccine (Ty21a) contraindicated with antibiotics and antimalarials (proguanil)", "Ty21a not for immunocompromised individuals or children under 6", "Acute febrile illness — defer vaccination"],
+    side_effects: {
+      common: ["Injection site pain (injectable)", "Mild fever", "Headache", "Nausea (oral vaccine)", "Abdominal discomfort"],
+      moderate: ["Diarrhoea (oral vaccine)", "Vomiting", "Skin rash"],
+      severe: ["Severe allergic reaction (rare)", "Anaphylaxis (very rare)"]
+    },
+    storage: "TCV and Vi-PS: 2–8°C, do not freeze. Oral Ty21a capsules must be refrigerated at 2–8°C; not stable at room temperature.",
+    special_populations: "TCV is WHO-recommended for routine immunization in children 6 months–15 years in typhoid-endemic countries including India. Travellers to South Asia, Southeast Asia, and Africa should receive a typhoid vaccine. Pregnant women should use injectable vaccine — oral vaccine is not recommended.",
+    fun_fact: "Mary Mallon — 'Typhoid Mary' — was an Irish-born cook in New York in the early 1900s who was a healthy carrier of Salmonella Typhi. She unknowingly infected at least 51 people and was the first person in the US identified as an asymptomatic carrier of a disease."
+  },
+  {
+    keywords: ["rabies","rabies virus","dog bite","hydrophobia","lyssavirus"],
+    disease: "Rabies",
+    found: true,
+    overview: "Rabies is a fatal viral disease caused by the lyssavirus, transmitted through the saliva of infected animals — most commonly dogs. Once clinical symptoms appear, rabies is virtually 100% fatal. However, prompt post-exposure prophylaxis (PEP) with vaccine and immunoglobulin is nearly 100% effective if given before symptoms develop.",
+    vaccines: [
+      { name: "Rabipur / RabAvert", type: "Inactivated (PCEC)", manufacturer: "Bavarian Nordic / GSK", efficacy: "~100% if used correctly for PEP" },
+      { name: "Verorab", type: "Inactivated (PVRV)", manufacturer: "Sanofi Pasteur", efficacy: "~100% for PEP" },
+      { name: "Abhayrab", type: "Inactivated (HDCV/PVRV)", manufacturer: "Human Biologicals Institute", efficacy: "~100% for PEP" }
+    ],
+    schedule: [
+      { dose: "Pre-exposure: Dose 1", age: "Any age (high-risk groups)", interval: "—", route: "Intramuscular (deltoid)", notes: "For veterinarians, travellers to endemic areas, lab workers" },
+      { dose: "Pre-exposure: Dose 2", age: "Any age", interval: "Day 7", route: "Intramuscular", notes: "" },
+      { dose: "Pre-exposure: Dose 3", age: "Any age", interval: "Day 21 or 28", route: "Intramuscular", notes: "Provides baseline protection" },
+      { dose: "Post-exposure: Dose 1", age: "Any age (after animal bite)", interval: "Day 0 (immediately)", route: "Intramuscular", notes: "Wash wound with soap/water for 15 mins first. Give RIG if not previously vaccinated" },
+      { dose: "Post-exposure: Dose 2", age: "Any age", interval: "Day 3", route: "Intramuscular", notes: "" },
+      { dose: "Post-exposure: Dose 3", age: "Any age", interval: "Day 7", route: "Intramuscular", notes: "" },
+      { dose: "Post-exposure: Dose 4", age: "Any age (unvaccinated)", interval: "Day 14", route: "Intramuscular", notes: "" },
+      { dose: "Post-exposure: Dose 5", age: "Any age (unvaccinated)", interval: "Day 28", route: "Intramuscular", notes: "Previously vaccinated: only 2 doses on days 0 and 3" }
+    ],
+    booster: "Pre-exposure: Booster every 2–5 years for ongoing high-risk exposure (check antibody titres). Post-exposure prophylaxis should always be completed fully regardless of prior vaccination.",
+    contraindications: ["No absolute contraindications for PEP (life-saving)", "Pre-exposure: defer during pregnancy unless high risk", "Chloroquine may reduce vaccine response — time interval accordingly"],
+    side_effects: {
+      common: ["Injection site pain and swelling", "Headache", "Nausea", "Dizziness", "Abdominal pain"],
+      moderate: ["Fever", "Muscle aches", "Immune complex-like reactions (rare, with booster doses of HDCV)"],
+      severe: ["Severe allergic reaction (rare)", "Neuroparalytic reactions (very rare with older nerve tissue vaccines)"]
+    },
+    storage: "2–8°C refrigeration. Do not freeze. Reconstituted vaccine must be used immediately. Protect from light.",
+    special_populations: "Rabies PEP is a medical emergency — no contraindications should delay treatment after a high-risk bite. Children require the same dose as adults (not weight-based). Immunoglobulin (RIG/ERIG) must be infiltrated into wound on Day 0 for unvaccinated individuals.",
+    fun_fact: "Louis Pasteur developed the first rabies vaccine in 1885. His first human patient was 9-year-old Joseph Meister, who had been severely bitten by a rabid dog. The boy survived, and Pasteur became a hero. Meister later became a caretaker at the Pasteur Institute."
+  },
+  {
+    keywords: ["hpv","human papillomavirus","cervical cancer","gardasil","cervarix","genital warts"],
+    disease: "Human Papillomavirus (HPV)",
+    found: true,
+    overview: "HPV is the most common sexually transmitted infection worldwide, with over 200 strains. High-risk types (HPV 16 and 18) cause approximately 70% of cervical cancers, as well as cancers of the throat, anus, penis, vagina, and vulva. Vaccination before sexual debut provides near-complete protection against the most dangerous strains.",
+    vaccines: [
+      { name: "Gardasil-9", type: "Recombinant Subunit (VLP-based)", manufacturer: "Merck", efficacy: "~97–99% against targeted strains" },
+      { name: "Gardasil (4-valent)", type: "Recombinant Subunit", manufacturer: "Merck", efficacy: "~99% against HPV 6,11,16,18" },
+      { name: "Cervarix (2-valent)", type: "Recombinant Subunit + AS04 adjuvant", manufacturer: "GlaxoSmithKline", efficacy: "~93% against HPV 16 and 18" }
+    ],
+    schedule: [
+      { dose: "2-dose schedule: Dose 1", age: "9–14 years (before sexual debut)", interval: "—", route: "Intramuscular (deltoid or thigh)", notes: "2-dose schedule only valid if first dose given before age 15" },
+      { dose: "2-dose schedule: Dose 2", age: "9–14 years", interval: "6 months after Dose 1", route: "Intramuscular", notes: "" },
+      { dose: "3-dose schedule: Dose 1", age: "15 years and older", interval: "—", route: "Intramuscular", notes: "3 doses required if starting at age 15+" },
+      { dose: "3-dose schedule: Dose 2", age: "15 years and older", interval: "1–2 months after Dose 1", route: "Intramuscular", notes: "" },
+      { dose: "3-dose schedule: Dose 3", age: "15 years and older", interval: "6 months after Dose 1", route: "Intramuscular", notes: "" }
+    ],
+    booster: "No booster currently recommended. Studies show immunity lasting at least 10–12 years, likely lifelong. Long-term follow-up studies are ongoing.",
+    contraindications: ["Severe allergy to any vaccine component (including yeast for Gardasil)", "Pregnancy — defer until after delivery (though no harm shown)", "Moderately or severely ill individuals — defer until recovery"],
+    side_effects: {
+      common: ["Injection site pain, redness, swelling (very common)", "Headache", "Fever", "Nausea", "Dizziness / fainting (especially in adolescents — keep seated for 15 min after)"],
+      moderate: ["Fatigue", "Muscle pain", "Swollen lymph nodes"],
+      severe: ["Anaphylaxis (very rare, ~1–2 per million doses)", "CRPS and POTS (very rarely reported, causality debated)"]
+    },
+    storage: "2–8°C refrigeration. Do not freeze. Shake well before use. Administer promptly after removal from refrigerator.",
+    special_populations: "Most effective when given before any HPV exposure (before sexual activity). Also recommended for males (Gardasil-9) to prevent genital warts and HPV-related cancers. Catch-up vaccination up to age 26 is recommended. Adults 27–45 may discuss with doctor. Immunocompromised individuals need 3 doses regardless of age.",
+    fun_fact: "The HPV vaccine is the first vaccine specifically designed to prevent cancer. Since its introduction, HPV infections with types 16 and 18 have fallen by ~90% in vaccinated populations, and cervical cancer rates are beginning to decline significantly in countries with high uptake."
+  },
+  {
+    keywords: ["tetanus","lockjaw","tetanus toxoid","tt vaccine","dpt","dtap","tdap"],
+    disease: "Tetanus (Lockjaw)",
+    found: true,
+    overview: "Tetanus is a serious bacterial disease caused by Clostridium tetani toxins that attack the nervous system, causing painful muscle stiffening and spasms — particularly of the jaw (lockjaw). It has a fatality rate of 10–80%. The bacteria live in soil and enter through wounds. Vaccination via the tetanus toxoid is highly effective.",
+    vaccines: [
+      { name: "DPT / DTP (Diphtheria, Pertussis, Tetanus)", type: "Toxoid + Inactivated", manufacturer: "Various (Serum Institute, Sanofi)", efficacy: ">95% after primary series" },
+      { name: "DTaP (acellular pertussis)", type: "Toxoid + Acellular", manufacturer: "Sanofi (Pediarix), GSK", efficacy: ">95%" },
+      { name: "Tdap (booster)", type: "Reduced-dose Toxoid", manufacturer: "Sanofi (Adacel), GSK (Boostrix)", efficacy: ">95%" },
+      { name: "TT (Tetanus Toxoid)", type: "Toxoid", manufacturer: "Serum Institute of India", efficacy: ">95%" }
+    ],
+    schedule: [
+      { dose: "DPT Dose 1", age: "6 weeks", interval: "—", route: "Intramuscular", notes: "" },
+      { dose: "DPT Dose 2", age: "10 weeks", interval: "4 weeks after Dose 1", route: "Intramuscular", notes: "" },
+      { dose: "DPT Dose 3", age: "14 weeks", interval: "4 weeks after Dose 2", route: "Intramuscular", notes: "" },
+      { dose: "DPT Booster 1", age: "15–18 months", interval: "6 months after Dose 3", route: "Intramuscular", notes: "" },
+      { dose: "DPT Booster 2", age: "5–6 years", interval: "—", route: "Intramuscular", notes: "Use DTaP for children under 7" },
+      { dose: "Tdap (Adult Booster)", age: "11–12 years then every 10 years", interval: "Every 10 years", route: "Intramuscular", notes: "Pregnant women: 1 dose per pregnancy at 27–36 weeks" }
+    ],
+    booster: "Tdap or Tt booster every 10 years throughout adulthood. After a deep wound or animal bite, a booster is given if last dose was more than 5 years ago.",
+    contraindications: ["Severe allergic reaction to a previous dose", "Encephalopathy within 7 days of pertussis component (use DT without pertussis)", "Progressive neurological disorders — defer whole-cell pertussis"],
+    side_effects: {
+      common: ["Injection site redness, pain, swelling", "Fever", "Fussiness in infants", "Loss of appetite"],
+      moderate: ["Persistent crying (>3 hours) in infants", "Febrile seizures (rare)", "Swelling of the entire arm or leg"],
+      severe: ["Anaphylaxis (very rare)", "Hypotonic-hyporesponsive episode in infants (rare)", "Encephalopathy (very rarely attributed to whole-cell pertussis component)"]
+    },
+    storage: "2–8°C refrigeration. Do not freeze — freezing destroys potency. Adsorbed vaccines must never be frozen.",
+    special_populations: "Pregnant women must receive Tdap between 27–36 weeks of every pregnancy to protect newborns from whooping cough. Wound management: tetanus prophylaxis based on wound type and vaccination history. Tetanus immune globulin (TIG) given for high-risk unvaccinated wounds.",
+    fun_fact: "Tetanus toxoid was one of the first vaccines mass-produced for military use. During World War II, tetanus was nearly eliminated among US military personnel due to mandatory vaccination — only 12 cases were reported among millions of soldiers wounded in battle."
+  },
+  {
+    keywords: ["chickenpox","varicella","varicella zoster","vzo","chicken pox","shingles","herpes zoster"],
+    disease: "Varicella (Chickenpox)",
+    found: true,
+    overview: "Varicella (chickenpox) is a highly contagious disease caused by the Varicella-Zoster Virus (VZV), characterized by an itchy blister-like rash, fever, and fatigue. After initial infection, the virus stays dormant and can reactivate decades later as shingles (herpes zoster). The varicella vaccine prevents chickenpox and reduces shingles risk.",
+    vaccines: [
+      { name: "Varivax", type: "Live Attenuated (Oka strain)", manufacturer: "Merck", efficacy: "~98% against severe disease after 2 doses" },
+      { name: "Varilrix", type: "Live Attenuated (Oka-RIT strain)", manufacturer: "GlaxoSmithKline", efficacy: "~95–98%" },
+      { name: "ProQuad (MMRV)", type: "Live Attenuated (MMR + Varicella)", manufacturer: "Merck", efficacy: ">95% for all 4 components" },
+      { name: "Shingrix (for shingles)", type: "Recombinant Subunit (RZV)", manufacturer: "GlaxoSmithKline", efficacy: "~97% against shingles in adults 50+" }
+    ],
+    schedule: [
+      { dose: "Dose 1", age: "12–15 months", interval: "—", route: "Subcutaneous", notes: "Can be given as MMRV (combined) or separate" },
+      { dose: "Dose 2", age: "4–6 years", interval: "At least 3 months after Dose 1", route: "Subcutaneous", notes: "2 doses provide ~98% protection" },
+      { dose: "Shingrix Dose 1 (adults)", age: "50 years and older", interval: "—", route: "Intramuscular", notes: "Recommended even if had chickenpox or prior shingles" },
+      { dose: "Shingrix Dose 2 (adults)", age: "50 years and older", interval: "2–6 months after Dose 1", route: "Intramuscular", notes: "" }
+    ],
+    booster: "No booster for childhood varicella vaccine after 2 doses. Shingrix (shingles vaccine) for all adults 50+ — highly recommended even if previously vaccinated with Zostavax.",
+    contraindications: ["Pregnancy (live vaccine — avoid conception for 3 months after)", "Severe immunodeficiency", "High-dose systemic corticosteroids", "Allergy to neomycin or gelatin"],
+    side_effects: {
+      common: ["Injection site redness and soreness", "Mild fever", "Mild varicella-like rash (5–26 days post-vaccine)", "Fatigue"],
+      moderate: ["Febrile seizures (rare, higher risk with MMRV vs. separate MMR + Varivax)", "Mild breakthrough chickenpox (milder than natural disease)"],
+      severe: ["Vaccine-strain viral spread to close contacts (extremely rare)", "Anaphylaxis (very rare)", "Encephalitis (very rare, ~1 per million doses)"]
+    },
+    storage: "Store frozen at –15°C or below. If refrigerated, use within 72 hours of removal from frozen storage. Protect from light. Shingrix stored at 2–8°C (refrigerated, not frozen).",
+    special_populations: "Contraindicated in pregnancy; counsel women to avoid pregnancy for at least 3 months after vaccination. Immunocompromised children (HIV with adequate CD4 count) may receive varicella vaccine. Shingrix strongly recommended for adults 50+ and immunocompromised adults 18+.",
+    fun_fact: "The varicella vaccine Oka strain was developed by Japanese virologist Michiaki Takahashi in the 1970s by repeatedly passaging the virus in human and animal cells until it was weakened enough to be safe. Nearly all varicella vaccines worldwide still use this same Oka strain today."
+  },
+  {
+    keywords: ["tuberculosis","tb","bcg","bcg vaccine","mycobacterium tuberculosis","pulmonary tb"],
+    disease: "Tuberculosis (TB)",
+    found: true,
+    overview: "Tuberculosis is a bacterial infection caused by Mycobacterium tuberculosis, primarily affecting the lungs. It spreads through the air when infected individuals cough or sneeze. TB kills approximately 1.5 million people annually, making it one of the world's deadliest infectious diseases. The BCG vaccine protects primarily against severe childhood TB.",
+    vaccines: [
+      { name: "BCG (Bacille Calmette-Guérin)", type: "Live Attenuated (M. bovis)", manufacturer: "Serum Institute, SSI Denmark, various", efficacy: "70–80% against severe childhood TB; variable against pulmonary TB in adults" }
+    ],
+    schedule: [
+      { dose: "Single Birth Dose", age: "At birth (within 24 hours preferred)", interval: "—", route: "Intradermal (left upper arm)", notes: "Produces a characteristic scar; do not give if child is unwell or premature under 2.5 kg" }
+    ],
+    booster: "Single dose at birth is standard. No booster routinely recommended. Some countries give a second dose to tuberculin-negative older children in high-risk settings.",
+    contraindications: ["HIV-positive infants (with symptomatic HIV)", "Severe combined immunodeficiency (SCID)", "High-dose corticosteroids", "Premature infants under 2.5 kg — defer until weight reached", "Known TB disease"],
+    side_effects: {
+      common: ["Local redness and small pustule at injection site (normal reaction — appears 2–4 weeks after)", "Small scar formation (expected and normal)", "Swollen lymph nodes near injection site"],
+      moderate: ["Suppurative lymphadenitis (swollen, pus-forming lymph nodes) — in ~1% of recipients", "Keloid scarring at injection site"],
+      severe: ["Disseminated BCG disease (rare, mainly in severely immunocompromised — ~2 per million)", "Osteitis/Osteomyelitis (very rare)"]
+    },
+    storage: "2–8°C refrigeration. Protect from light. BCG is extremely light-sensitive — even brief exposure can destroy the vaccine. Reconstituted BCG must be used within 4–6 hours and kept in dark.",
+    special_populations: "BCG is part of the routine birth dose schedule in India and most TB-endemic countries. It is NOT routinely given in low TB-incidence countries like the USA, UK (except high-risk groups), or Australia. HIV-exposed infants should be vaccinated only after confirming HIV-negative status.",
+    fun_fact: "BCG was first given to humans in 1921 and is one of the oldest vaccines still in widespread use. It remains on the WHO Essential Medicines List and is the only vaccine against TB, yet protecting nearly 100 million newborns per year — more than any other vaccine in history."
+  },
+  {
+    keywords: ["meningitis","meningococcal","nmcv","menveo","menacwy","meningococcal disease","bacterial meningitis"],
+    disease: "Meningococcal Meningitis",
+    found: true,
+    overview: "Meningococcal disease is a severe bacterial infection caused by Neisseria meningitidis, causing meningitis (inflammation of brain membranes) and septicaemia. It can kill within 24 hours and leaves survivors with permanent disabilities including deafness, brain damage, and limb amputations. Vaccination is the best protection.",
+    vaccines: [
+      { name: "Menveo (MenACWY)", type: "Conjugate (4-valent)", manufacturer: "GSK", efficacy: "~85–100% depending on serogroup" },
+      { name: "Nimenrix (MenACWY)", type: "Conjugate", manufacturer: "Pfizer", efficacy: ">85%" },
+      { name: "Bexsero (MenB)", type: "Recombinant Protein (4CMenB)", manufacturer: "GSK", efficacy: "~73–88% against MenB strains" },
+      { name: "Trumenba (MenB)", type: "Recombinant Bivalent rLP2086", manufacturer: "Pfizer", efficacy: "~66–85%" }
+    ],
+    schedule: [
+      { dose: "MenACWY Dose 1", age: "11–12 years (routine)", interval: "—", route: "Intramuscular", notes: "Earlier for high-risk groups (asplenia, complement deficiency)" },
+      { dose: "MenACWY Booster", age: "16 years", interval: "~5 years after Dose 1", route: "Intramuscular", notes: "Booster for continued protection through college years" },
+      { dose: "MenB Dose 1 (Bexsero)", age: "10 years and older", interval: "—", route: "Intramuscular", notes: "Recommended for high-risk groups and college freshmen" },
+      { dose: "MenB Dose 2 (Bexsero)", age: "10 years and older", interval: "At least 1 month after Dose 1", route: "Intramuscular", notes: "" }
+    ],
+    booster: "MenACWY: Booster at 16 years if first dose given at 11–12 years. High-risk individuals need boosters every 5 years. MenB: Additional doses for ongoing high-risk settings.",
+    contraindications: ["Severe allergic reaction to previous dose", "Known hypersensitivity to any vaccine component", "Defer during moderate to severe acute illness"],
+    side_effects: {
+      common: ["Injection site pain, redness, swelling (very common with MenB)", "Fatigue", "Headache", "Muscle pain", "Fever — especially common with MenB"],
+      moderate: ["Nausea", "Arthralgia (joint pain)", "Chills"],
+      severe: ["Anaphylaxis (very rare)", "Vasovagal syncope (fainting — keep patient seated for 15 minutes)"]
+    },
+    storage: "2–8°C refrigeration. Do not freeze. Shake well before administration. Use immediately after preparation.",
+    special_populations: "Hajj pilgrims to Saudi Arabia must present proof of MenACWY vaccination within the last 3–5 years. College freshmen living in dormitories are at higher risk and should receive MenACWY and consider MenB. Individuals without a spleen (asplenia) need all serogroup vaccines.",
+    fun_fact: "Meningococcal disease can progress from seemingly healthy to near-fatal in under 24 hours — doctors sometimes call it the 'disease that kills by morning.' In the UK, a teenager named Kia was the first person to receive the MenB vaccine after it was added to the national schedule in 2015."
+  },
+  {
+    keywords: ["rotavirus","rota","rotarix","rotateq","infantile gastroenteritis","rotavirus diarrhea"],
+    disease: "Rotavirus Gastroenteritis",
+    found: true,
+    overview: "Rotavirus is the leading cause of severe diarrhoeal disease in young children worldwide, responsible for approximately 200,000 child deaths annually — mostly in low-income countries. The virus spreads through the fecal-oral route and causes severe watery diarrhoea, vomiting, and dehydration. Oral vaccines have dramatically reduced hospitalizations.",
+    vaccines: [
+      { name: "Rotarix (RV1)", type: "Live Attenuated Oral (monovalent)", manufacturer: "GlaxoSmithKline", efficacy: "85–96% against severe rotavirus" },
+      { name: "RotaTeq (RV5)", type: "Live Attenuated Oral (pentavalent)", manufacturer: "Merck", efficacy: "~98% against severe G1-G4 strains" },
+      { name: "ROTAVAC", type: "Live Attenuated Oral (116E strain)", manufacturer: "Bharat Biotech", efficacy: "~53–56% against severe disease (India-specific data)" }
+    ],
+    schedule: [
+      { dose: "Rotarix Dose 1", age: "6 weeks", interval: "—", route: "Oral (liquid drops)", notes: "Must begin before 15 weeks of age" },
+      { dose: "Rotarix Dose 2", age: "10 weeks", interval: "4 weeks after Dose 1", route: "Oral", notes: "All doses must be completed by 24 weeks of age" },
+      { dose: "RotaTeq Dose 1", age: "6–12 weeks", interval: "—", route: "Oral", notes: "" },
+      { dose: "RotaTeq Dose 2", age: "10–16 weeks", interval: "4–10 weeks after Dose 1", route: "Oral", notes: "" },
+      { dose: "RotaTeq Dose 3", age: "14–22 weeks", interval: "4–10 weeks after Dose 2", route: "Oral", notes: "All 3 doses by 32 weeks" }
+    ],
+    booster: "No booster doses required after completing primary series. Vaccination only effective in infancy — not given to older children or adults.",
+    contraindications: ["Severe Combined Immunodeficiency (SCID)", "History of intussusception", "Age limits: do not give first dose after 15 weeks, do not complete series after 8 months", "Severe gastrointestinal disease"],
+    side_effects: {
+      common: ["Mild fussiness or irritability after vaccination", "Mild temporary diarrhoea or vomiting", "Fever (low-grade)"],
+      moderate: ["Runny nose", "Ear infection"],
+      severe: ["Intussusception (intestinal blockage) — slight increase in risk, ~1–2 per 100,000 vaccinees; far outweighed by benefits"]
+    },
+    storage: "Rotarix: 2–8°C refrigeration. RotaTeq: 2–8°C refrigeration in original packaging — protect from light. Do not freeze. Administer promptly after removal from refrigerator.",
+    special_populations: "Oral vaccine is not given to older children or adults — only infants in the specified age window. Premature infants (stable and discharged) should receive rotavirus vaccine on the same schedule as full-term infants. Breastfeeding does not interfere with vaccine effectiveness.",
+    fun_fact: "Before the rotavirus vaccine, rotavirus caused ~600,000 child deaths annually worldwide. Within 10 years of the vaccine's introduction in Mexico, severe rotavirus hospitalizations among children dropped by 85%, and deaths during rotavirus season fell significantly — even in unvaccinated children, showing herd protection."
+  },
+  {
+    keywords: ["dengue","dengue fever","dengvaxia","breakbone fever","aedes","dengue hemorrhagic"],
+    disease: "Dengue Fever",
+    found: true,
+    overview: "Dengue fever is a mosquito-borne viral disease caused by the dengue virus (DENV 1–4 serotypes), transmitted by Aedes aegypti mosquitoes. It causes severe flu-like illness and can progress to dengue haemorrhagic fever and shock syndrome. Approximately 400 million infections occur annually in tropical and subtropical regions including India.",
+    vaccines: [
+      { name: "Dengvaxia (CYD-TDV)", type: "Live Attenuated Chimeric (tetravalent)", manufacturer: "Sanofi Pasteur", efficacy: "~60–65% overall; higher in seropositive individuals" },
+      { name: "TAK-003 (Qdenga)", type: "Live Attenuated (TDV)", manufacturer: "Takeda", efficacy: "~80% against dengue disease; ~90% against hospitalization" }
+    ],
+    schedule: [
+      { dose: "Dengvaxia Dose 1", age: "9–45 years (seropositive only)", interval: "—", route: "Subcutaneous", notes: "CRITICAL: only for individuals who have had prior dengue infection — increases severe disease risk in seronegative individuals" },
+      { dose: "Dengvaxia Dose 2", age: "9–45 years", interval: "6 months after Dose 1", route: "Subcutaneous", notes: "" },
+      { dose: "Dengvaxia Dose 3", age: "9–45 years", interval: "6 months after Dose 2", route: "Subcutaneous", notes: "" },
+      { dose: "Qdenga Dose 1", age: "4 years and older", interval: "—", route: "Subcutaneous", notes: "Does not require prior dengue screening" },
+      { dose: "Qdenga Dose 2", age: "4 years and older", interval: "3 months after Dose 1", route: "Subcutaneous", notes: "" }
+    ],
+    booster: "No booster dose established after primary 3-dose Dengvaxia or 2-dose Qdenga series.",
+    contraindications: ["Dengvaxia: seronegative individuals (those who have never had dengue) — increases risk of severe dengue", "Pregnancy and breastfeeding", "Severe immunodeficiency", "Allergy to any vaccine component"],
+    side_effects: {
+      common: ["Injection site pain and redness", "Headache", "Muscle pain", "Low-grade fever", "Weakness"],
+      moderate: ["Nausea", "Nasopharyngitis", "Mild rash"],
+      severe: ["Dengvaxia: increased risk of severe dengue in seronegative vaccinees requiring hospitalization (key safety issue)", "Anaphylaxis (very rare)"]
+    },
+    storage: "2–8°C refrigeration. Do not freeze. Protect from light. Use within 8 hours of reconstitution.",
+    special_populations: "WHO recommends Dengvaxia only for individuals with confirmed prior dengue infection — seronegative individuals face higher risk of severe disease if vaccinated. Qdenga (TAK-003) does not require prior serostatus testing and is approved in several countries including Indonesia, Brazil, and EU. India is endemic — Aedes aegypti control remains critical.",
+    fun_fact: "Dengue is sometimes called 'breakbone fever' because of the intense joint and muscle pain it causes. The Philippines' 2019 Dengvaxia controversy — where seronegative schoolchildren were vaccinated en masse, leading to severe disease cases — became one of the most consequential vaccine safety scandals in recent public health history."
+  }
+];
+
+// ── Search logic (offline, instant) ──────────────────────────
+function findVaccine(query) {
+  const q = query.toLowerCase().trim();
+  // Exact / partial keyword match
+  let best = null, bestScore = 0;
+  for (const entry of VACCINE_DB) {
+    for (const kw of entry.keywords) {
+      if (q === kw) { return entry; } // perfect match
+      if (q.includes(kw) || kw.includes(q)) {
+        const score = kw.length;
+        if (score > bestScore) { bestScore = score; best = entry; }
+      }
+    }
+    // Fuzzy: check if disease name includes query words
+    const words = q.split(/\s+/);
+    const diseaseLower = entry.disease.toLowerCase();
+    const matched = words.filter(w => w.length > 2 && diseaseLower.includes(w)).length;
+    if (matched > 0 && matched * 10 > bestScore) { bestScore = matched * 10; best = entry; }
+  }
+  return best;
+}
+
+function fillSearch(text) {
+  document.getElementById('query').value = text;
+  doSearch();
+}
+
+document.getElementById('query').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doSearch();
+});
+
+function doSearch() {
+  const q = document.getElementById('query').value.trim();
+  if (!q) return;
+
+  document.getElementById('quick-section').style.display = 'none';
+  document.getElementById('result-area').innerHTML = '';
+  document.getElementById('loader').classList.add('show');
+  document.getElementById('searchBtn').disabled = true;
+
+  // Simulate a brief "loading" feel then render instantly from DB
+  setTimeout(() => {
+    const info = findVaccine(q);
+    if (info) {
+      renderResult(info);
+    } else {
+      renderResult({
+        found: false,
+        disease: q.charAt(0).toUpperCase() + q.slice(1),
+        overview: `No vaccine data found for "${q}" in the offline database. The database currently covers: Influenza, COVID-19, Hepatitis B, Measles (MMR), Polio, Typhoid, Rabies, HPV, Tetanus, Chickenpox (Varicella), Tuberculosis (BCG), Meningococcal Meningitis, Rotavirus, and Dengue. Please check spelling or try a related term.`
+      });
+    }
+    document.getElementById('loader').classList.remove('show');
+    document.getElementById('searchBtn').disabled = false;
+  }, 500);
+}
+
+function renderResult(info) {
+  const area = document.getElementById('result-area');
+
+  if (!info.found) {
+    area.innerHTML = `
+      <div class="result-header" style="border-radius:16px;">
+        <div class="dna-icon">🚫</div>
+        <div>
+          <h2>${info.disease}</h2>
+          <p>No vaccine data found</p>
+        </div>
+      </div>
+      <div style="background:var(--surface);border-radius:0 0 16px 16px;padding:2rem;box-shadow:var(--shadow);">
+        <p class="prose">${info.overview}</p>
+      </div>`;
+    return;
+  }
+
+  // Build vaccines list
+  const vaccineCards = (info.vaccines || []).map(v => `
+    <div class="info-card">
+      <div class="label">Vaccine</div>
+      <div class="value">${v.name}</div>
+      <div style="font-size:12px;color:var(--text3);margin-top:4px;">${v.type} &bull; ${v.efficacy || ''}</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:2px;">${v.manufacturer || ''}</div>
+    </div>`).join('');
+
+  // Schedule rows
+  const scheduleRows = (info.schedule || []).map(s => `
+    <tr>
+      <td><span class="dose-badge">${s.dose}</span></td>
+      <td>${s.age}</td>
+      <td>${s.interval || '—'}</td>
+      <td>${s.route}</td>
+      <td style="font-size:12px;color:var(--text3);">${s.notes || ''}</td>
+    </tr>`).join('');
+
+  // Side effects
+  const seMake = (arr) => arr ? arr.map(x => `<li>${x}</li>`).join('') : '';
+
+  // Contraindications
+  const contra = (info.contraindications || []).map(c => `<li>${c}</li>`).join('');
+
+  area.innerHTML = `
+    <div class="result-header">
+      <div class="dna-icon">💉</div>
+      <div>
+        <h2>${info.disease}</h2>
+        <p>Vaccine Intelligence Report &mdash; ${(info.vaccines||[]).length} vaccine(s) available</p>
+      </div>
+    </div>
+    <div class="tabs" id="tabs">
+      <div class="tab active" data-tab="overview" onclick="switchTab('overview')">Overview</div>
+      <div class="tab" data-tab="schedule" onclick="switchTab('schedule')">Schedule & Dosage</div>
+      <div class="tab" data-tab="sideeffects" onclick="switchTab('sideeffects')">Side Effects</div>
+      <div class="tab" data-tab="more" onclick="switchTab('more')">More Info</div>
+    </div>
+    <div class="tab-content" id="tab-overview">
+      <div class="section-title">Disease Overview</div>
+      <p class="prose">${info.overview}</p>
+      <div class="section-title" style="margin-top:1.5rem;">Available Vaccines</div>
+      <div class="info-grid">${vaccineCards || '<p class="prose">No specific vaccines listed.</p>'}</div>
+      ${info.fun_fact ? `<div class="alert info"><span>💡</span><span><strong>Did you know?</strong> ${info.fun_fact}</span></div>` : ''}
+    </div>
+    <div class="tab-content" id="tab-schedule" style="display:none;">
+      <div class="section-title">Immunization Schedule</div>
+      ${scheduleRows ? `<table class="schedule-table"><thead><tr><th>Dose</th><th>Age</th><th>Interval</th><th>Route</th><th>Notes</th></tr></thead><tbody>${scheduleRows}</tbody></table>` : '<p class="prose">No schedule data available.</p>'}
+      ${info.booster ? `<div class="alert info" style="margin-top:1rem;"><span>🔄</span><span><strong>Booster:</strong> ${info.booster}</span></div>` : ''}
+    </div>
+    <div class="tab-content" id="tab-sideeffects" style="display:none;">
+      <div class="section-title">Side Effects Profile</div>
+      <div class="se-grid">
+        <div class="se-card common">
+          <div class="se-title">✓ Common (Mild)</div>
+          <ul>${seMake(info.side_effects?.common) || '<li>None listed</li>'}</ul>
+        </div>
+        <div class="se-card moderate">
+          <div class="se-title">⚠ Moderate</div>
+          <ul>${seMake(info.side_effects?.moderate) || '<li>None listed</li>'}</ul>
+        </div>
+        <div class="se-card severe">
+          <div class="se-title">🚨 Severe (Rare)</div>
+          <ul>${seMake(info.side_effects?.severe) || '<li>None listed</li>'}</ul>
+        </div>
+      </div>
+      <div class="alert warn" style="margin-top:1.2rem;"><span>⚕️</span><span>Seek medical attention immediately if you experience difficulty breathing, severe allergic reaction, or symptoms that concern you.</span></div>
+    </div>
+    <div class="tab-content" id="tab-more" style="display:none;">
+      ${info.contraindications?.length ? `<div class="section-title">Contraindications</div><div class="prose"><ul>${contra}</ul></div>` : ''}
+      ${info.storage ? `<div class="section-title" style="margin-top:1.2rem;">Storage Requirements</div><p class="prose">${info.storage}</p>` : ''}
+      ${info.special_populations ? `<div class="section-title" style="margin-top:1.2rem;">Special Populations</div><p class="prose">${info.special_populations}</p>` : ''}
+      <div class="alert info" style="margin-top:1.5rem;"><span>📋</span><span>This information is for educational purposes. Always follow the immunization schedule recommended by your local health authority and consult your healthcare provider.</span></div>
+    </div>
+  `;
+}
+
+function switchTab(name) {
+  ['overview','schedule','sideeffects','more'].forEach(t => {
+    document.getElementById('tab-' + t).style.display = t === name ? 'block' : 'none';
+  });
+  document.querySelectorAll('.tab').forEach(el => {
+    el.classList.toggle('active', el.dataset.tab === name);
+  });
+}
+</script>
+</body>
+</html>
